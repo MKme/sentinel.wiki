@@ -1,27 +1,28 @@
-# Deployment and Troubleshooting
+# Deployment and troubleshooting
 
-## Presence firmware update
+## Commission the installed node
 
-For missing MAVLink locations, check selected source/peer/system/component, private output channel, RF TX, UTC and fresh GPS_RAW_INT 3D fix. USB fresh_fix and UTC flags explain suppression. Check the independent raw forwarding switches only when raw transport is required.
+Record board variant, firmware version, label, ID, role, channel, supply and placement. Confirm reception from the installed position, then test cold restart, power interruption and transport loss. Keep a manual check-in/fallback process.
 
-[Presence, MAVLink and Sentinel location setup](Presence-and-MAVLink) includes current setup screenshots and validation steps.
+Secure cables, antenna and enclosure. Measure supply during transmission and size for continuous Wi-Fi/Bluetooth/LoRa operation, not a sleeping sensor duty cycle.
 
-## Acceptance
+## Find the failing stage
 
-- label, node ID, coordinates, and map marker agree
-- cold boot and power recovery work
-- normal and alert packets arrive through the intended transport
-- false-motion, open/closed contact, temperature comparison, and low-battery behavior are tested
-- enclosure, cable glands, antenna clearance, and strain relief are inspected
-- operator knows how to verify and respond
+| Symptom | Check |
+|---|---|
+| No setup network | Restart within the boot window; check supply and USB boot log |
+| No Wi-Fi observations | Check scanner health, channel range, RSSI threshold and nearby qualifying traffic |
+| Motion always active | Let the sensor warm up, check GPIO wiring and mount it stationary |
+| No mesh alert | Confirm output enabled, selected channel, matching private key, region and TX |
+| No companion report | Confirm local input enabled, correct destination node and one USB API client |
+| Text arrives but no Sentinel row | Ordinary motion/Wi-Fi text is distinct from T=11 companion packets |
 
-## Troubleshooting order
+## Useful diagnostics
 
-1. Check damage, heat, swelling, shorts, and polarity.
-2. Measure supply voltage at the controller during transmission.
-3. Read the serial boot/output log.
-4. Test the sensor locally without the transport.
-5. Verify node ID, label, time, coordinates, packet wrapper, and channel/address.
-6. Verify bridge/import, map layer, label filter, and trigger cooldown.
+USB **115200 baud** provides scanner health, mesh decisions, `mesh_submitted` and observation accepted/rejected/duplicate/dropped/sent/queued counters. Submission is not receipt: compare with the receiving radio and XTOC record.
 
-PIR nodes need warm-up. Sunlight, HVAC, pets, vegetation, loose mounts, and rapid thermal changes can cause nuisance alerts. A silent node is unknown—not safe.
+![Sentinel saved configuration](https://raw.githubusercontent.com/wiki/MKme/sentinel/assets/presence/saved.png)
+
+*Current firmware confirmation screen with simulated settings. Check USB diagnostics after saving.*
+
+If delivery remains unreliable, simplify to two nearby nodes and one reporting function. Restore features one at a time while watching receipt and traffic.

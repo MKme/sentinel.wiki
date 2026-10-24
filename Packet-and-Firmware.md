@@ -1,23 +1,12 @@
-# Packet and Firmware
+# Packet and firmware reference
 
-## Presence firmware update
+| Source | Output |
+|---|---|
+| SentinelClearDemo | Clear T=11 Sentinel v1 with configured stationary position |
+| SentinelControlDemo | Demonstration low-voltage T=16 control and acknowledgement |
+| Presence motion/Wi-Fi | Readable Meshtastic sensor alerts |
+| Presence companion input | SOI1 input through local Meshtastic API; T=11 observation output |
 
-Presence can emit position-only Sentinel v1 reports with zero sensor readings, label, UTC minute, coordinates and stable node ID. Legacy telemetry uses PRIVATE_APP port 256 with SMV1 framing; paired flight requests and replies use SMF1 plus UTC seconds and the original MAVLink frame; converted X1.11.C reports use TEXT_MESSAGE_APP. These are distinct transports.
+See [companion binary contract](https://github.com/MKme/sentinel/blob/main/firmware/SentinelPresenceMeshtastic/OBSERVATIONS.md) for exact observation fields and quality flags. Motion and Wi-Fi text alerts remain distinct from T=11 packets.
 
-[Presence, MAVLink and Sentinel location setup](Presence-and-MAVLink) includes current setup screenshots and validation steps.
-
-Sentinel uses X Suite template `T=11`. The v1 payload includes version, sensor count, time in Unix minutes, latitude/longitude at 1e-5 degrees, node ID, flags, optional IO masks, optional UTF-8 label, and repeated 1-byte type plus signed 16-bit value readings.
-
-The wrapper is:
-
-```text
-X1.11.C.<packet-id>.1/1.<base64url-payload>
-```
-
-`T=16 CONTROL` targets a node ID and can apply `ABS`, `SET`, `CLEAR`, or `TOGGLE` to an 8-bit output mask. The included control sketch parses clear demonstration packets and can emit a `T=11` state acknowledgement.
-
-For custom derivatives of the standalone Arduino examples, add freshness checks, credible time, appropriate transport, rate limiting, configuration persistence, watchdog/recovery behavior, and secure/authenticated control where lawful.
-
-## Direct aircraft supervision
-
-Use the [paired flight-controller link](Flight-Controller-Link) for XTOC commands and returning telemetry through a USB ground node. This is separately enabled from the legacy telemetry bridge and T=11 position reporting.
+Build **sentinel-ground-xiao-s3** using the [local firmware scripts](https://github.com/MKme/sentinel/blob/main/firmware/SentinelPresenceMeshtastic/README.md). Keep source and GPL notices with distributed firmware.

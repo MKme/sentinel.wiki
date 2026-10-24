@@ -1,31 +1,15 @@
-# XTOC and XCOM Integration
+# XTOC and XCOM integration
 
-## Presence firmware update
+The [Arduino example](Standalone-Examples) prints a complete `T=11 SENTINEL` packet. In XTOC or XCOM, open **Comms → Import/Export**, paste the full line and import it. Check Sentinel and the Tactical Map layer for the configured stationary position.
 
-XTOC connected-mesh auto-import can ingest the converted X1.11.C reports through its existing Sentinel decoder. Enable incoming auto-import and verify the displayed label/location. WRAITH-01 is a platform label; T=11 has no drone classification field. Live hardware import remains a bench acceptance step.
+Presence motion/Wi-Fi alerts are readable Meshtastic text, not automatically T=11 data. [Companion observations](Companion-Observations) use T=11 and need an updated quality-aware receiver. In XTOC enable incoming mesh auto-import, then check the observation's label, confidence and count. Local companion reports have no location and do not invent map coordinates.
 
-[Presence, MAVLink and Sentinel location setup](Presence-and-MAVLink) includes current setup screenshots and validation steps.
+![Observation without location](https://raw.githubusercontent.com/wiki/MKme/sentinel/assets/presence/observation-no-gps.png)
 
-## Import a report
+*XTOC with simulated observations. Missing GPS is shown explicitly.*
 
-1. Copy the complete packet printed by the node.
-2. Open `Comms -> Import/Export` in XTOC or XCOM.
-3. Paste and import.
-4. Review it on the Sentinel page.
-5. Enable the Sentinel Tactical Map layer.
+Optional XPASS Sentinel Object Observation Alerts supplies disabled SOA templates. Configure the source, label and confidence, enable and save the intended rule.
 
-## Create useful triggers
+![Observation trigger settings](https://raw.githubusercontent.com/wiki/MKme/sentinel/assets/presence/observation-trigger.png)
 
-- motion: filter the exact node label and choose type 1 or 2
-- temperature: use type 6 with a threshold and re-arm interval
-- battery: use type 7 with a conservative millivolt threshold
-- contact: assign a documented `inMask` bit
-- silence: use a heartbeat/report expectation and a separate no-report process
-
-## CONTROL
-
-Compose `T=16 CONTROL` only for engineered low-voltage outputs. Target the exact node ID, prefer `SET`/`CLEAR` over ambiguous toggles, request acknowledgement, and confirm the resulting `outMask` report.
-
-## Direct aircraft supervision
-
-Use the [paired flight-controller link](Flight-Controller-Link) for XTOC commands and returning telemetry through a USB ground node. This is separately enabled from the legacy telemetry bridge and T=11 position reporting.
+*XTOC with example rule settings. Source filters alone are not proof of identity.*

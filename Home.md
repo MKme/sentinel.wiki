@@ -1,46 +1,13 @@
-# Sentinel Wiki
+# Sentinel field guide
 
-## Choose your field role
+Build a stationary sensor with motion sensing, passive Wi-Fi detection and Meshtastic alerts. Optional local companion observations carry labels, confidence and counts.
 
-The XIAO Presence target now supports RCWL motion, Wi-Fi activity, a two-way MAVLink bridge and MAVLink-derived Sentinel location reports for ground nodes and carried payloads.
+1. Choose [parts](Parts-and-Kits) and follow [wiring](Wiring-Reference).
+2. [Build and flash](Build-and-Flash), then [configure your first node](Build-the-First-Node).
+3. Tune [Wi-Fi detection](Wi-Fi-Detection) and [settings](Configuration-Reference).
+4. Connect [XTOC/XCOM](XTOC-XCOM-Integration), or add [companion observations](Companion-Observations).
+5. Follow [deployment checks](Deployment-and-Troubleshooting).
 
-[Presence, MAVLink and Sentinel location setup](Presence-and-MAVLink) includes current setup screenshots and validation steps.
+![Sentinel setup](https://raw.githubusercontent.com/wiki/MKme/sentinel/assets/presence/setup-desktop.png)
 
-Sentinel is an open-source field sensor for the MKME X Suite. XTOC and XCOM decode and display its reports, XINTEL provides local radio/SDR monitoring and packet ingest, and XCORE provides local AI-assisted analysis of XTOC/XCOM operational data. A node combines direct sensors, a controller, a transport, power, and an enclosure. Begin with one ESP32 and one PIR, prove a `T=11` packet end to end, then add only the sensing your mission requires.
-
-![Wraith with an onboard Sentinel-to-autopilot connection, paired LoRa mission uplink and telemetry return to a USB-connected XTOC ground station](presence-wraith-link-illustration.png)
-
-*Concept illustration; component placement and map display are illustrative. Amber: mission actions. Cyan: returning telemetry. Separate pilot and video links.*
-
-- **Aircraft supervision:** [Flight-controller setup](Flight-Controller-Link) for signed commands, missions and returning telemetry.
-- **Companion classifier:** [Object observation setup](Companion-Observations) for USB input, GPS quality and XTOC alerts.
-- **Ground sensing or telemetry relay:** [Presence and MAVLink setup](Presence-and-MAVLink).
-- **Learn the packet format:** use the standalone Arduino examples below.
-
-## Standalone sensor examples
-
-1. [Parts and kits](Parts-and-Kits)
-2. [Build the first node](Build-the-First-Node)
-3. [Wiring reference](Wiring-Reference)
-4. [XTOC/XCOM integration](XTOC-XCOM-Integration)
-5. [Deployment and troubleshooting](Deployment-and-Troubleshooting)
-6. [Packet and firmware notes](Packet-and-Firmware)
-
-## X Suite projects
-
-- [XTOC](https://github.com/MKme/XTOC) — command map, Sentinel review, triggers, and control composition
-- [XCOM](https://github.com/MKme/xcom) — field packet composition, reception, mapping, and transport handoff
-- [XINTEL](https://github.com/MKme/xintel) — local radio/SDR monitoring, transcription, and packet ingest
-- [XCORE](https://github.com/MKme/xcore) — local AI-assisted summaries and operational analysis
-- [XCAM](https://github.com/MKme/xcam) — local camera feeds and optional camera-motion Sentinel reports
-- [XNODE](https://github.com/MKme/xnode) — wearable and keyboard field endpoints
-
-![Sentinel field node](sentinel-hero.png)
-
-![Sentinel assembly](sentinel-assembly.png)
-
-Sentinel is not a certified life-safety or security system. Keep a human verification and fallback process.
-
-## Direct aircraft supervision
-
-Use the [paired flight-controller link](Flight-Controller-Link) for XTOC commands and returning telemetry through a USB ground node. This is separately enabled from the legacy telemetry bridge and T=11 position reporting.
+*Firmware-rendered setup with simulated channel state. Save, then verify reception on a second node.*
